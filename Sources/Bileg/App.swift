@@ -56,10 +56,14 @@ struct Panel: View {
                 Text($0).font(.caption).foregroundStyle(.red)
             }
             Divider()
-            Toggle("Mac асахад нээх", isOn: Binding(
-                get: { SMAppService.mainApp.status == .enabled },
-                set: { on in try? on ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister() }))
-            Button("Гарах") { NSApp.terminate(nil) }
+            HStack {
+                Toggle("Mac асахад нээх", isOn: Binding(
+                    get: { SMAppService.mainApp.status == .enabled },
+                    set: { on in try? on ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister() }))
+                    .toggleStyle(.switch).controlSize(.small)
+                Spacer()
+                Button("Гарах") { NSApp.terminate(nil) }.buttonStyle(.borderless)
+            }
         }
         .padding(14)
         .frame(width: 310)
