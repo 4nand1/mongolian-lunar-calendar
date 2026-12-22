@@ -43,3 +43,7 @@ Astrological information such as haircut days and lucky seats is not included: t
 - [Mongolian Amount Writer](https://github.com/4nand1/mongolian-amount-writer): Mongolian amount in words
 
 MIT
+
+## Design
+
+The rules shared by all these tools: [DESIGN.md](DESIGN.md).
